@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación: Crítica de una Rúbrica Imperfecta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .rubric-table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 0.875rem;
+        }
+        .rubric-table th, .rubric-table td {
+            border: 1px solid #e5e7eb;
+            padding: 0.75rem;
+            text-align: left;
+            vertical-align: top;
+        }
+        .rubric-table th {
+            background-color: #f9fafb;
+        }
+        .feedback-section {
+            display: none; /* Oculto por defecto */
+        }
+        textarea:focus {
+            border-color: #0d9488; /* Teal-600 */
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+            outline: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-teal-800">Evaluación del Módulo 4</h1>
+            <p class="text-md md:text-lg text-gray-600 mt-2">Actúa como un "revisor por pares" y escribe una crítica constructiva de la siguiente rúbrica imperfecta.</p>
+        </header>
+
+        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg space-y-8">
+
+            <!-- Rubrica a Analizar -->
+            <div>
+                <h2 class="text-2xl font-bold mb-4">Rúbrica Imperfecta para Estudio de Caso</h2>
+                <table class="rubric-table">
+                    <thead>
+                        <tr><th>Criterio</th><th>Bueno (8-10)</th><th>Regular (5-7)</th><th>Malo (1-4)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Conocimiento</td><td>Demuestra un buen entendimiento del caso.</td><td>Entiende la mayoría del caso.</td><td>No entiende bien el caso.</td></tr>
+                        <tr><td>Análisis</td><td>El análisis es bastante bueno.</td><td>El análisis es regular.</td><td>El análisis es pobre.</td></tr>
+                        <tr><td>Redacción</td><td>La redacción es clara y sin errores.</td><td>Hay algunos errores de redacción.</td><td>La redacción es confusa.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <hr>
+
+            <!-- Campos de la Crítica -->
+            <div>
+                 <h2 class="text-2xl font-bold mb-4">Tu Crítica Constructiva</h2>
+                 <div class="space-y-6">
+                    <div>
+                        <label for="critique1" class="font-semibold block mb-2 text-gray-700">1. Evalúa la claridad y pertinencia de los criterios ("Conocimiento", "Análisis", "Redacción").</label>
+                        <textarea id="critique1" class="w-full h-28 p-3 border border-gray-300 rounded-md transition" placeholder="Escribe tu evaluación de los criterios aquí..."></textarea>
+                    </div>
+                     <div>
+                        <label for="critique2" class="font-semibold block mb-2 text-gray-700">2. Analiza la calidad del lenguaje en los descriptores (da al menos dos ejemplos de por qué son débiles).</label>
+                        <textarea id="critique2" class="w-full h-28 p-3 border border-gray-300 rounded-md transition" placeholder="Escribe tu análisis de los descriptores aquí..."></textarea>
+                    </div>
+                     <div>
+                        <label for="critique3" class="font-semibold block mb-2 text-gray-700">3. Propón una reescritura específica para el descriptor del criterio "Análisis" en el nivel "Bueno".</label>
+                        <textarea id="critique3" class="w-full h-28 p-3 border border-gray-300 rounded-md transition" placeholder="Escribe tu propuesta de reescritura aquí..."></textarea>
+                    </div>
+                     <div>
+                        <label for="critique4" class="font-semibold block mb-2 text-gray-700">4. Justifica por qué tus sugerencias harían de la rúbrica una herramienta más efectiva para el aprendizaje.</label>
+                        <textarea id="critique4" class="w-full h-28 p-3 border border-gray-300 rounded-md transition" placeholder="Escribe tu justificación aquí..."></textarea>
+                    </div>
+                 </div>
+            </div>
+            
+            <!-- Botón de Evaluación -->
+            <div class="text-center pt-4">
+                <button id="evaluate-btn" class="bg-blue-600 text-white font-semibold py-3 px-8 rounded-lg hover:bg-blue-700 transition-colors shadow-md">
+                    Evaluar mi Crítica
+                </button>
+            </div>
+
+            <!-- Sección de Feedback -->
+            <div id="feedback-section" class="feedback-section p-6 bg-gray-50 rounded-lg border">
+                <h3 class="text-2xl font-bold mb-4 text-center">Evaluación de tu Crítica</h3>
+                <div id="feedback-content" class="space-y-4">
+                    <!-- El feedback se generará aquí -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const evaluateBtn = document.getElementById('evaluate-btn');
+        const feedbackSection = document.getElementById('feedback-section');
+        const feedbackContent = document.getElementById('feedback-content');
+
+        const critiques = [
+            document.getElementById('critique1'),
+            document.getElementById('critique2'),
+            document.getElementById('critique3'),
+            document.getElementById('critique4'),
+        ];
+
+        evaluateBtn.addEventListener('click', () => {
+            let score = 0;
+            let feedbackHTML = '';
+
+            // --- Criterio 1: Evaluación de criterios ---
+            const critique1Text = critiques[0].value.toLowerCase();
+            if (critique1Text.includes('vago') || critique1Text.includes('ambiguo') || critique1Text.includes('superponen')) {
+                score += 25;
+                feedbackHTML += `<p>✅ <strong>Evaluación de Criterios:</strong> ¡Buen trabajo! Identificaste correctamente que los criterios como "Conocimiento" y "Análisis" son demasiado vagos y no definen qué se está midiendo exactamente.</p>`;
+            } else {
+                feedbackHTML += `<p>⚠️ <strong>Evaluación de Criterios:</strong> En este punto, se esperaba un análisis más crítico. Los criterios de la rúbrica son débiles porque son ambiguos. Por ejemplo, ¿qué diferencia hay entre "Conocimiento" y "Análisis" en este contexto? Una buena crítica cuestiona esta falta de claridad.</p>`;
+            }
+
+            // --- Criterio 2: Análisis de descriptores ---
+            const critique2Text = critiques[1].value.toLowerCase();
+            if ((critique2Text.includes('subjetivo') || critique2Text.includes('juicio')) && (critique2Text.includes('bueno') || critique2Text.includes('regular'))) {
+                score += 25;
+                feedbackHTML += `<p>✅ <strong>Análisis de Descriptores:</strong> ¡Excelente! Señalaste el problema principal: el lenguaje es subjetivo ("bastante bueno", "regular") en lugar de describir un desempeño observable. Esto es clave para una buena rúbrica.</p>`;
+            } else {
+                feedbackHTML += `<p>⚠️ <strong>Análisis de Descriptores:</strong> Aquí, el objetivo era identificar que los descriptores se basan en juicios de valor (ej. "bueno", "pobre") en lugar de describir acciones concretas y observables que un estudiante debe realizar.</p>`;
+            }
+            
+            // --- Criterio 3: Reescritura del descriptor ---
+            const critique3Text = critiques[2].value.toLowerCase();
+            if (critique3Text.includes('identifica') || critique3Text.includes('conecta') || critique3Text.includes('aplica') || critique3Text.includes('evidencia') || critique3Text.includes('ejemplos')) {
+                score += 25;
+                feedbackHTML += `<p>✅ <strong>Reescritura del Descriptor:</strong> Tu propuesta de reescritura es muy sólida. Al usar verbos de acción y mencionar conceptos como "aplicar teorías" o "usar evidencia", transformas el descriptor en una guía útil y observable.</p>`;
+            } else {
+                feedbackHTML += `<p>⚠️ <strong>Reescritura del Descriptor:</strong> Una reescritura efectiva para "El análisis es bastante bueno" debería incluir acciones observables. Por ejemplo: "Aplica correctamente las teorías del curso para interpretar los datos del caso, usando evidencia específica para justificar sus conclusiones".</p>`;
+            }
+
+            // --- Criterio 4: Justificación ---
+            const critique4Text = critiques[3].value.toLowerCase();
+            if (critique4Text.includes('aprendizaje') || critique4Text.includes('mejorar') || critique4Text.includes('guía') || critique4Text.includes('expectativas claras')) {
+                score += 25;
+                feedbackHTML += `<p>✅ <strong>Justificación:</strong> ¡Muy bien! Conectaste correctamente tus sugerencias con el propósito final de una rúbrica: ser una herramienta para el aprendizaje, que clarifica expectativas y guía al estudiante sobre cómo mejorar.</p>`;
+            } else {
+                feedbackHTML += `<p>⚠️ <strong>Justificación:</strong> La justificación final es crucial. Las mejoras no son solo estéticas; hacen que la rúbrica pase de ser un simple instrumento de calificación a una poderosa herramienta pedagógica que guía el aprendizaje del estudiante.</p>`;
+            }
+
+            // --- Puntuación Final ---
+            feedbackHTML += `<div class="mt-6 pt-4 border-t text-center">
+                                <p class="text-lg font-semibold">Puntuación de tu Análisis: <span class="text-2xl font-bold text-teal-600">${score}/100</span></p>
+                                <p class="text-sm text-gray-600">Esta puntuación refleja la aplicación de los conceptos clave del módulo en tu crítica.</p>
+                             </div>`;
+
+            feedbackContent.innerHTML = feedbackHTML;
+            feedbackSection.style.display = 'block';
+            evaluateBtn.textContent = 'Evaluación Completada';
+            evaluateBtn.disabled = true;
+            evaluateBtn.classList.add('bg-gray-400', 'hover:bg-gray-400', 'cursor-not-allowed');
+
+        });
+    </script>
+</body>
+</html>
+```
